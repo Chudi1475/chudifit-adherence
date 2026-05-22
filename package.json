@@ -1,0 +1,38 @@
+{
+  "name": "chudifit-adherence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "per-client adherence + churn-risk agent for chudifit",
+  "scripts": {
+    "agent": "tsx src/agent.ts",
+    "checkin": "tsx src/run-checkin.ts",
+    "benchmark": "tsx src/benchmark.ts",
+    "dev": "tsx watch src/agent.ts",
+    "typecheck": "tsc --noEmit",
+    "dashboard:dev": "next dev dashboard",
+    "dashboard:build": "next build dashboard",
+    "dashboard:start": "next start dashboard"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.1.0",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.55.0",
+    "@opentelemetry/sdk-node": "^0.55.0",
+    "@slack/web-api": "^7.7.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0",
+    "dotenv": "^16.4.5",
+    "e2b": "^1.0.0",
+    "stripe": "^17.3.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "workspaces": ["dashboard"]
+}

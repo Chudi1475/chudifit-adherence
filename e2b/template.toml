@@ -1,0 +1,10 @@
+# E2B custom sandbox template for the code-runner sub-agent.
+# build: e2b template build --name chudifit-adherence-py
+# then set E2B_TEMPLATE=chudifit-adherence-py in .env
+
+[template]
+name = "chudifit-adherence-py"
+dockerfile = "Dockerfile"
+start_cmd = "/bin/bash"
+cpu_count = 2
+memory_mb = 1024

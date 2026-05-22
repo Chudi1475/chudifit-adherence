@@ -1,0 +1,35 @@
+name: weekly-checkin
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"  # Mon 03:00 UTC = Sun 21:00 CT
+  workflow_dispatch:
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: run adherence checkin
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          OBSIDIAN_HOST: ${{ secrets.OBSIDIAN_HOST }}
+          OBSIDIAN_API_KEY: ${{ secrets.OBSIDIAN_API_KEY }}
+          E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
+          OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}
+          CHECKIN_TIMEZONE: America/Chicago
+          ADHERENCE_RISK_THRESHOLD: "3"
+        run: npm run checkin
