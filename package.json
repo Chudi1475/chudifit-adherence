@@ -10,6 +10,7 @@
     "benchmark": "tsx src/benchmark.ts",
     "dev": "tsx watch src/agent.ts",
     "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
     "dashboard:dev": "next dev dashboard",
     "dashboard:build": "next build dashboard",
     "dashboard:start": "next start dashboard"

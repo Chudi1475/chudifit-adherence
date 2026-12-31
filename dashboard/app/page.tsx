@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { supabase, type ClientRisk } from "@/lib/supabase";
+import { flaggedThisWeek } from "@/lib/flagged";
 import { formatDistanceToNow } from "date-fns";
 
 export const revalidate = 60;
@@ -15,14 +16,12 @@ export default async function Page() {
     .from("client_risk")
     .select("*")
     .order("created_at", { ascending: false })
-    .order("risk_score", { ascending: false })
     .limit(50);
 
   if (error) return <p className="text-red-400">db error: {error.message}</p>;
   const rows = (data ?? []) as ClientRisk[];
 
-  const latestWeek = rows[0]?.week_label;
-  const thisWeek = rows.filter((r) => r.week_label === latestWeek);
+  const { latestWeek, thisWeek } = flaggedThisWeek(rows);
 
   return (
     <div>
